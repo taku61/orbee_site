@@ -1,0 +1,51 @@
+<section class="service-region" id="service-region">
+  <!-- Section Header -->
+  <div class="service-region__header">
+    <div class="service-region__header-inner">
+      <div class="service-region__label-group">
+        <span class="service-region__en-label">Service 02</span>
+        <span class="service-region__en-title">PR</span>
+      </div>
+      <h2 class="service-region__title">PR事業</h2>
+      <p class="service-region__lead">
+        SNS運用・WEB制作からAI活用まで、<br class="pc-only">
+        企業のブランディングと集客を包括的に支援します。
+      </p>
+    </div>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="service-region__hero-image">
+    <img
+      src="assets/images/services/region-city.jpg"
+      alt="PR事業イメージ"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Service Cards -->
+  <div class="service-region__services">
+    <div class="service-region__services-inner">
+      <div class="service-region__card" *ngFor="let service of services; let i = index">
+        <div class="service-region__card-visual">
+          <img [src]="service.image" [alt]="service.title" loading="lazy" />
+        </div>
+        <div class="service-region__card-content">
+          <span class="service-region__card-num">0{{ i + 1 }}</span>
+          <h3 class="service-region__card-title">{{ service.title }}</h3>
+          <p class="service-region__card-desc">{{ service.description }}</p>
+          <ul class="service-region__card-items">
+            <li *ngFor="let item of service.items">
+              <span class="service-region__card-check">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7L5.5 10.5L12 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

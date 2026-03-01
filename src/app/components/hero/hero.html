@@ -1,0 +1,67 @@
+<!-- Loading Overlay -->
+<div class="loading-overlay" [class.hidden]="isOverlayHidden()">
+  <img
+    src="assets/images/common/logo-icon-dark.png"
+    alt="Orbee"
+    class="loading-overlay__logo"
+  />
+</div>
+
+<section class="hero">
+  <!-- Video Background -->
+  <div class="hero__video-wrap" [style.transform]="'translate3d(0,' + parallaxOffset + 'px, 0)'">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      (loadeddata)="onVideoLoaded()"
+    >
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__overlay"></div>
+  </div>
+
+  <!-- Grain texture -->
+  <div class="hero__grain"></div>
+
+  <!-- Decorative elements -->
+  <div class="hero__deco">
+    <div class="hero__deco-circle hero__deco-circle--1"></div>
+    <div class="hero__deco-circle hero__deco-circle--2"></div>
+    <div class="hero__deco-line hero__deco-line--1"></div>
+    <div class="hero__deco-line hero__deco-line--2"></div>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="hero__particles">
+    <div class="hero__particle" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+  </div>
+
+  <!-- Content -->
+  <div
+    class="hero__content"
+    [class.loaded]="isLoaded()"
+    [style.opacity]="contentOpacity"
+    [style.transform]="'translateY(' + (scrollY() * 0.15) + 'px)'"
+  >
+    <h1 class="hero__title">
+      <span class="hero__title-line hero__title-line--first">
+        <span class="hero__title-word">ジブンを、</span>
+      </span>
+      <span class="hero__title-line hero__title-line--second">
+        <span class="hero__title-word hero__title-word--delay">全開に</span>
+      </span>
+    </h1>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll" [class.loaded]="isLoaded()">
+    <span class="hero__scroll-text">SCROLL</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+
+  <!-- Bottom gradient -->
+  <div class="hero__gradient-bottom"></div>
+</section>

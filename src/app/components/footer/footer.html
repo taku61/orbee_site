@@ -1,0 +1,60 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <!-- Logo & Nav -->
+    <div class="footer__top">
+      <div class="footer__logo">
+        <a routerLink="/">
+          <img
+            src="assets/images/common/logo-full-dark.png"
+            alt="Orbee Inc."
+            class="footer__logo-img"
+          />
+        </a>
+        <p class="footer__tagline">人と地域の可能性を最大化する。</p>
+      </div>
+
+      <div class="footer__nav">
+        <!-- About -->
+        <div class="footer__nav-group">
+          <h3 class="footer__nav-title">
+            <a routerLink="/about">私たちについて</a>
+          </h3>
+          <ul class="footer__nav-list">
+            <li><a routerLink="/about">ミッション・ビジョン</a></li>
+            <li><a routerLink="/about">会社概要</a></li>
+          </ul>
+        </div>
+
+        <!-- Service -->
+        <div class="footer__nav-group">
+          <h3 class="footer__nav-title">事業内容</h3>
+          <ul class="footer__nav-list">
+            <li><a routerLink="/service/hr">HR事業</a></li>
+            <li><a routerLink="/service/region">PR事業</a></li>
+            <li><a routerLink="/service/community">コミュニティ事業</a></li>
+          </ul>
+        </div>
+
+        <!-- Other -->
+        <div class="footer__nav-group">
+          <h3 class="footer__nav-title">その他</h3>
+          <ul class="footer__nav-list">
+            <li><a routerLink="/news">ニュース</a></li>
+            <li><a routerLink="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">利用規約</a>
+      </div>
+      <p class="footer__copyright">
+        &copy; {{ currentYear }} Orbee Inc. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>

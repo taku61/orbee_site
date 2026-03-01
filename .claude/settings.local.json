@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$HOME/bin:$PATH\")",
+      "Bash(~/bin/aws:*)"
+    ]
+  }
+}

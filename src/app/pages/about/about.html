@@ -1,0 +1,124 @@
+<!-- Page Header -->
+<section class="about-header">
+  <div class="about-header__inner">
+    <span class="about-header__label">About Us</span>
+    <h1 class="about-header__title">私たちについて</h1>
+  </div>
+</section>
+
+<!-- ===== Mission — Dark / Left-aligned / Warm ===== -->
+<section class="mv-mission">
+  <div class="mv-mission__bg">
+    <img
+      src="assets/images/about/mission.jpg"
+      alt=""
+      loading="lazy"
+    />
+    <div class="mv-mission__overlay"></div>
+  </div>
+  <span class="mv-mission__big-num" aria-hidden="true" appScrollAnimate="scale-in" [animateDuration]="1400">01</span>
+  <div class="mv-mission__inner">
+    <span class="mv-mission__label" appScrollAnimate="fade-right">
+      <span class="mv-mission__label-line"></span>
+      Mission
+    </span>
+    <h2 class="mv-mission__heading">
+      <span class="mv-mission__word" appScrollAnimate="fade-right" [animateDelay]="100" [animateDuration]="1000">人と地域の</span>
+      <span class="mv-mission__word" appScrollAnimate="fade-right" [animateDelay]="250" [animateDuration]="1000">可能性を</span>
+      <span class="mv-mission__word mv-mission__word--glow" appScrollAnimate="scale-in" [animateDelay]="400" [animateDuration]="1200">最大化し</span>
+      <br>
+      <span class="mv-mission__word" appScrollAnimate="fade-right" [animateDelay]="550" [animateDuration]="1000">日本の発展に</span>
+      <span class="mv-mission__word mv-mission__word--glow" appScrollAnimate="scale-in" [animateDelay]="700" [animateDuration]="1200">貢献する</span>
+    </h2>
+    <div class="mv-mission__divider" appScrollAnimate="fade-right" [animateDelay]="850"></div>
+    <p class="mv-mission__desc" appScrollAnimate="fade-up" [animateDelay]="950">
+      私たちは、HR・PR・コミュニティの3つの事業を通じて、<br>
+      人と地域が持つポテンシャルを引き出し、日本全体の持続的な成長に貢献します。
+    </p>
+  </div>
+</section>
+
+<!-- ===== Vision — Light / Centered / Cool ===== -->
+<section class="mv-vision">
+  <div class="mv-vision__bg">
+    <img
+      src="assets/images/about/vision.jpg"
+      alt=""
+      loading="lazy"
+    />
+    <div class="mv-vision__overlay"></div>
+  </div>
+  <span class="mv-vision__big-num" aria-hidden="true" appScrollAnimate="scale-in" [animateDuration]="1400">02</span>
+  <div class="mv-vision__inner">
+    <span class="mv-vision__label" appScrollAnimate="fade-up">
+      <span class="mv-vision__label-line"></span>
+      Vision
+      <span class="mv-vision__label-line"></span>
+    </span>
+    <h2 class="mv-vision__heading">
+      <span class="mv-vision__word" appScrollAnimate="fade-up" [animateDelay]="100" [animateDuration]="1000">全ての人が</span>
+      <br>
+      <span class="mv-vision__word mv-vision__word--hero" appScrollAnimate="blur-in" [animateDelay]="300" [animateDuration]="1400">「ジブン」を</span>
+      <br>
+      <span class="mv-vision__word" appScrollAnimate="fade-up" [animateDelay]="550" [animateDuration]="1000">生きる</span>
+      <span class="mv-vision__word mv-vision__word--glow" appScrollAnimate="scale-in" [animateDelay]="700" [animateDuration]="1200">社会へ</span>
+    </h2>
+    <div class="mv-vision__divider" appScrollAnimate="scale-in" [animateDelay]="850"></div>
+    <p class="mv-vision__desc" appScrollAnimate="fade-up" [animateDelay]="950">
+      一人ひとりが自分らしい生き方・働き方を選択できる社会を目指します。<br>
+      地域や環境に縛られず、誰もが自身の可能性を最大限に発揮できる世界を創ります。
+    </p>
+  </div>
+</section>
+
+<!-- Company Info -->
+<section class="about-company">
+  <div class="about-company__inner">
+    <div class="about-company__header" appScrollAnimate="fade-up">
+      <span class="about-company__label">Company</span>
+      <h2 class="about-company__title">会社概要</h2>
+    </div>
+
+    <div class="about-company__table">
+      <div
+        class="about-company__row"
+        *ngFor="let item of companyInfo; let i = index"
+        appScrollAnimate="fade-up"
+        [animateDelay]="i * 100"
+      >
+        <dt class="about-company__dt">{{ item.label }}</dt>
+        <dd class="about-company__dd">{{ item.value }}</dd>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+  <div class="about-cta__inner">
+    <h2 class="about-cta__title" appScrollAnimate="fade-up">事業内容を詳しく見る</h2>
+    <div class="about-cta__links">
+      <a routerLink="/service/hr" class="about-cta__card" appScrollAnimate="fade-up" [animateDelay]="0">
+        <span class="about-cta__card-num">01</span>
+        <span class="about-cta__card-name">HR事業</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </a>
+      <a routerLink="/service/region" class="about-cta__card" appScrollAnimate="fade-up" [animateDelay]="100">
+        <span class="about-cta__card-num">02</span>
+        <span class="about-cta__card-name">PR事業</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </a>
+      <a routerLink="/service/community" class="about-cta__card" appScrollAnimate="fade-up" [animateDelay]="200">
+        <span class="about-cta__card-num">03</span>
+        <span class="about-cta__card-name">コミュニティ事業</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

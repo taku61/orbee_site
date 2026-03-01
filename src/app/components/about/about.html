@@ -1,0 +1,58 @@
+<section class="about" id="about">
+  <!-- Dark section: Tourism as growth engine -->
+  <div class="about__dark" #counterSection>
+    <div class="about__dark-inner">
+      <div class="about__dark-content">
+        <p class="about__dark-lead">
+          日本経済の<br>成長エンジン
+        </p>
+        <h2 class="about__dark-title">
+          「<span class="about__dark-highlight">観光業</span>」
+        </h2>
+      </div>
+
+      <div class="about__dark-stats">
+        <p class="about__dark-label">政府目標</p>
+        <p class="about__dark-target">2030年 旅行消費額</p>
+        <div class="about__dark-number">
+          <span class="about__dark-counter" [class.animate]="isVisible()">{{ currentNumber() }}</span>
+          <span class="about__dark-unit">兆円</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission statement -->
+  <div class="about__mission">
+    <div class="about__mission-inner">
+      <h2 class="about__mission-title">
+        ダイブはレガシーかつ巨大な<br>
+        <span class="about__mission-em">大課題</span>を<br>
+        <span class="about__mission-em">解決</span>します
+      </h2>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="about__desc">
+    <div class="about__desc-inner">
+      <div class="about__desc-content">
+        <p class="about__desc-text">
+          世界経済フォーラムの『旅行・観光開発指数（2021年度版）』で、日本は世界1位を獲得。日本政府は、観光業を「日本経済の成長エンジン」と位置付け、2030年に旅行消費額37兆円を目標に掲げています。市場規模でいえば、2019年よりも＋10兆円の拡大が見込まれています。
+        </p>
+        <p class="about__desc-text">
+          株式会社ダイブは、2002年から観光施設に特化した人材サービス（リゾートバイト）を基幹事業として創業。観光業を軸に新規事業を展開しています。
+        </p>
+
+        <a href="#" class="btn-arrow about__desc-btn">
+          <span>私たちについて</span>
+          <span class="arrow">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

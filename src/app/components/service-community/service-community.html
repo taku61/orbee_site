@@ -1,0 +1,47 @@
+<section class="service-community" id="service-community">
+  <!-- Section Header -->
+  <div class="service-community__header">
+    <div class="service-community__header-inner">
+      <div class="service-community__label-group">
+        <span class="service-community__en-label">Service 03</span>
+        <span class="service-community__en-title">Community</span>
+      </div>
+      <h2 class="service-community__title">コミュニティ事業</h2>
+      <p class="service-community__lead">
+        人と人のつながりから価値を生み出す。<br class="pc-only">
+        コミュニティの力で社会に変化を起こします。
+      </p>
+    </div>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="service-community__hero-image">
+    <img
+      src="assets/images/services/community-events.jpg"
+      alt="コミュニティ事業イメージ"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Service Cards -->
+  <div class="service-community__services">
+    <div class="service-community__services-inner">
+      <div class="service-community__card" *ngFor="let service of services; let i = index">
+        <div class="service-community__card-visual">
+          <img [src]="service.image" [alt]="service.title" loading="lazy" />
+        </div>
+        <div class="service-community__card-content">
+          <span class="service-community__card-num">0{{ i + 1 }}</span>
+          <h3 class="service-community__card-title">{{ service.title }}</h3>
+          <p class="service-community__card-subtitle">{{ service.subtitle }}</p>
+          <p class="service-community__card-desc">{{ service.description }}</p>
+          <div class="service-community__card-tags">
+            <span class="service-community__tag" *ngFor="let tag of service.tags">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

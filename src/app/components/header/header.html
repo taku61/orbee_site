@@ -1,0 +1,86 @@
+<header class="header" [class.scrolled]="isScrolled()" [class.dark]="isDark()">
+  <div class="header__inner">
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo">
+      <!-- 黒背景時: テキストロゴ -->
+      <span class="header__logo-text" *ngIf="!isDark()">Orbee Inc.</span>
+      <!-- 白背景時: 画像ロゴ -->
+      <img
+        *ngIf="isDark()"
+        [src]="logoSrc"
+        alt="Orbee Inc."
+        class="header__logo-img"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="header__nav">
+      <ul class="header__menu">
+        <li class="header__menu-item">
+          <a routerLink="/about">私たちについて</a>
+        </li>
+        <li
+          class="header__menu-item has-dropdown"
+          (mouseenter)="openDropdown('service')"
+          (mouseleave)="closeDropdown()"
+        >
+          <span>事業内容</span>
+          <div class="dropdown" *ngIf="activeDropdown() === 'service'">
+            <div class="dropdown__inner">
+              <p class="dropdown__label">Service</p>
+              <h3 class="dropdown__title">事業内容</h3>
+              <div class="dropdown__grid">
+                <a routerLink="/service/hr" class="dropdown__card" (click)="closeDropdown()">
+                  <div class="dropdown__card-img hr-img"></div>
+                  <span>HR事業</span>
+                </a>
+                <a routerLink="/service/region" class="dropdown__card" (click)="closeDropdown()">
+                  <div class="dropdown__card-img region-img"></div>
+                  <span>PR事業</span>
+                </a>
+                <a routerLink="/service/community" class="dropdown__card" (click)="closeDropdown()">
+                  <div class="dropdown__card-img community-img"></div>
+                  <span>コミュニティ事業</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="header__menu-item">
+          <a routerLink="/news">ニュース</a>
+        </li>
+        <li class="header__menu-item header__menu-item--contact">
+          <a routerLink="/contact">
+            お問い合わせ
+            <svg width="11" height="10" viewBox="0 0 11 10" fill="none">
+              <path d="M1 9L10 1M10 1H2M10 1V8" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="header__hamburger"
+      [class.active]="isMobileMenuOpen()"
+      (click)="toggleMobileMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="isMobileMenuOpen()">
+    <nav class="mobile-menu__nav">
+      <a routerLink="/about" (click)="toggleMobileMenu()">私たちについて</a>
+      <a routerLink="/service/hr" (click)="toggleMobileMenu()">HR事業</a>
+      <a routerLink="/service/region" (click)="toggleMobileMenu()">PR事業</a>
+      <a routerLink="/service/community" (click)="toggleMobileMenu()">コミュニティ事業</a>
+      <a routerLink="/news" (click)="toggleMobileMenu()">ニュース</a>
+      <a routerLink="/contact" (click)="toggleMobileMenu()">お問い合わせ</a>
+    </nav>
+  </div>
+</header>

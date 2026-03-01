@@ -1,0 +1,63 @@
+<!-- Page Hero -->
+<section class="svc-hero">
+  <div class="svc-hero__bg">
+    <img
+      src="assets/images/services/region-city.jpg"
+      alt="PR事業"
+      loading="eager"
+    />
+    <div class="svc-hero__overlay"></div>
+  </div>
+  <div class="svc-hero__content">
+    <span class="svc-hero__num">Service 02</span>
+    <span class="svc-hero__en">PR</span>
+    <h1 class="svc-hero__title">PR事業</h1>
+    <p class="svc-hero__lead">
+      SNS運用・WEB制作からAI活用まで、<br>
+      企業のブランディングと集客を包括的に支援します。
+    </p>
+  </div>
+</section>
+
+<!-- Services Detail -->
+<section class="svc-detail" *ngFor="let svc of services; let i = index">
+  <div class="svc-detail__inner" [class.reverse]="i % 2 === 1">
+    <div class="svc-detail__image" appScrollAnimate="scale-in">
+      <img [src]="svc.image" [alt]="svc.title" loading="lazy" />
+    </div>
+    <div class="svc-detail__content" appScrollAnimate="fade-up">
+      <span class="svc-detail__num">0{{ i + 1 }}</span>
+      <h2 class="svc-detail__title">{{ svc.title }}</h2>
+      <p class="svc-detail__desc">{{ svc.description }}</p>
+    </div>
+  </div>
+
+  <!-- Sub-items -->
+  <div class="svc-items">
+    <div class="svc-items__inner">
+      <div class="svc-items__card" *ngFor="let item of svc.items; let j = index" appScrollAnimate="fade-up" [animateDelay]="j * 100">
+        <h3 class="svc-items__name">{{ item.name }}</h3>
+        <p class="svc-items__detail">{{ item.detail }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="svc-cta">
+  <div class="svc-cta__inner">
+    <h2 class="svc-cta__title">その他の事業</h2>
+    <div class="svc-cta__links">
+      <a routerLink="/service/hr" class="svc-cta__card" appScrollAnimate="fade-up" [animateDelay]="0">
+        <span class="svc-cta__card-label">Service 01</span>
+        <span class="svc-cta__card-name">HR事業</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+      <a routerLink="/service/community" class="svc-cta__card" appScrollAnimate="fade-up" [animateDelay]="100">
+        <span class="svc-cta__card-label">Service 03</span>
+        <span class="svc-cta__card-name">コミュニティ事業</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+<app-hero />
+
+<!-- Issues / 課題提起 -->
+<section class="home-issues">
+  <div class="home-issues__inner">
+    <div class="home-issues__header" appScrollAnimate="fade-up">
+      <span class="home-issues__label">Issues</span>
+      <h2 class="home-issues__title">日本が抱える<span class="home-issues__title--accent">課題</span></h2>
+      <p class="home-issues__subtitle">地方も、働く人も、今大きな転換点にあります。</p>
+    </div>
+
+    <div class="home-issues__grid">
+      <div class="home-issues__card" appScrollAnimate="fade-up" [animateDelay]="0">
+        <span class="home-issues__card-caption">2050年までの地方人口</span>
+        <span class="home-issues__card-number" [appCountUp]="-30" countSuffix="%" [countDuration]="2000"></span>
+        <h3 class="home-issues__card-title">地方の人口減少と過疎化</h3>
+        <p class="home-issues__card-desc">若者の流出が続き、地域の活力が低下。2050年には地方人口が約30%減少する見込みです。</p>
+      </div>
+
+      <div class="home-issues__card" appScrollAnimate="fade-up" [animateDelay]="120">
+        <span class="home-issues__card-caption">中小企業のDX未着手率</span>
+        <span class="home-issues__card-number" [appCountUp]="70" countSuffix="%" [countDuration]="2000"></span>
+        <h3 class="home-issues__card-title">地方企業のデジタル化の遅れ</h3>
+        <p class="home-issues__card-desc">SNS・WEBを活用した集客ができず、販路拡大の機会を逃しています。</p>
+      </div>
+
+      <div class="home-issues__card" appScrollAnimate="fade-up" [animateDelay]="240">
+        <span class="home-issues__card-caption">新卒3年以内の離職率</span>
+        <span class="home-issues__card-number" [appCountUp]="32" countSuffix="%" [countDuration]="2000"></span>
+        <h3 class="home-issues__card-title">採用のミスマッチ</h3>
+        <p class="home-issues__card-desc">企業と求職者の情報格差が、早期離職の大きな原因になっています。</p>
+      </div>
+
+      <div class="home-issues__card" appScrollAnimate="fade-up" [animateDelay]="360">
+        <span class="home-issues__card-caption">20代の将来不安</span>
+        <span class="home-issues__card-number" [appCountUp]="40" countSuffix="%" [countDuration]="2000"></span>
+        <h3 class="home-issues__card-title">若者の孤立とキャリア不安</h3>
+        <p class="home-issues__card-desc">自分らしい生き方が見えず、挑戦を後押しするコミュニティや場が不足しています。</p>
+      </div>
+    </div>
+
+    <p class="home-issues__lead" appScrollAnimate="fade-up" [animateDelay]="500">
+      私たちはこれらの課題に、<strong>HR・PR・コミュニティ</strong>の3つの事業で向き合います。
+    </p>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="home-services" appScrollAnimate="fade-up" [animateThreshold]="0.05" [animateDuration]="1200">
+  <div class="home-services__inner">
+    <div class="home-services__header" appScrollAnimate="fade-up">
+      <span class="home-services__label">Service</span>
+      <h2 class="home-services__title">事業内容</h2>
+      <p class="home-services__subtitle">
+        3つの事業で、人と地域の可能性を最大化します。
+      </p>
+    </div>
+
+    <div class="home-services__grid">
+      <a
+        [routerLink]="service.link"
+        class="home-services__card"
+        *ngFor="let service of services; let i = index"
+        appScrollAnimate="fade-up"
+        [animateDelay]="i * 150"
+      >
+        <div class="home-services__card-image">
+          <img [src]="service.image" [alt]="service.title" loading="lazy" />
+          <div class="home-services__card-overlay">
+            <span class="home-services__card-num">{{ service.num }}</span>
+            <span class="home-services__card-en">{{ service.enLabel }}</span>
+          </div>
+        </div>
+        <div class="home-services__card-body">
+          <h3 class="home-services__card-title">{{ service.title }}</h3>
+          <p class="home-services__card-desc">{{ service.description }}</p>
+          <span class="home-services__card-link">
+            詳しく見る
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Vision statement -->
+<section class="home-vision" appScrollAnimate="fade-up" [animateThreshold]="0.05" [animateDuration]="1200">
+  <div class="home-vision__blob home-vision__blob--1"></div>
+  <div class="home-vision__blob home-vision__blob--2"></div>
+  <div class="home-vision__inner">
+    <span class="home-vision__label" appScrollAnimate="fade-up">Vision</span>
+    <p class="home-vision__text">
+      <span class="home-vision__word" appScrollAnimate="fade-up" [animateDelay]="0">全ての人が</span>
+      <span class="home-vision__word home-vision__word--accent" appScrollAnimate="blur-in" [animateDelay]="200" [animateDuration]="1000">「ジブン」を</span>
+      <span class="home-vision__word" appScrollAnimate="fade-up" [animateDelay]="400">生きる社会へ。</span>
+    </p>
+    <a routerLink="/about" class="home-vision__link" appScrollAnimate="fade-up" [animateDelay]="600">
+      <span>私たちについて</span>
+      <span class="arrow">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<app-news-list />

@@ -1,0 +1,108 @@
+.footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-white);
+  padding: var(--space-20) 0 var(--space-8);
+
+  &__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-8);
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    margin-bottom: var(--space-16);
+
+    @media (min-width: 768px) {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-20);
+    }
+  }
+
+  &__logo {
+    &-img {
+      display: block;
+      height: 160px;
+      width: auto;
+      filter: invert(1) brightness(10);
+    }
+  }
+
+  &__tagline {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: var(--space-3);
+    letter-spacing: 0.02em;
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__nav-title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    color: var(--color-white);
+  }
+
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    li a {
+      font-size: var(--text-xs);
+      color: rgba(255, 255, 255, 0.5);
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--color-white);
+        opacity: 1;
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-8);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  &__legal {
+    display: flex;
+    gap: var(--space-6);
+
+    a {
+      font-size: var(--text-xs);
+      color: rgba(255, 255, 255, 0.4);
+
+      &:hover {
+        color: var(--color-white);
+        opacity: 1;
+      }
+    }
+  }
+
+  &__copyright {
+    font-family: var(--font-en);
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.3);
+  }
+}

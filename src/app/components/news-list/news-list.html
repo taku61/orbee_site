@@ -1,0 +1,54 @@
+<section class="news-list" id="news">
+  <div class="news-list__inner">
+    <div class="news-list__header" appScrollAnimate="fade-up">
+      <span class="news-list__label">News</span>
+      <h2 class="news-list__title">ニュース</h2>
+    </div>
+
+    <!-- Pickup News Cards -->
+    <div class="news-list__pickup">
+      <a
+        href="#"
+        class="news-list__card"
+        *ngFor="let item of pickupNews; let i = index"
+        appScrollAnimate="fade-up"
+        [animateDelay]="i * 120"
+      >
+        <div class="news-list__card-image" [style.background-image]="'url(' + item.image + ')'"></div>
+        <div class="news-list__card-body">
+          <span class="news-list__card-date">{{ item.date }}</span>
+          <p class="news-list__card-title">{{ item.title }}</p>
+          <div class="news-list__card-tags">
+            <span class="news-list__card-tag news-list__card-tag--pickup" *ngIf="item.isPickup">PICKUP</span>
+            <span class="news-list__card-tag">{{ item.category }}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Latest News List -->
+    <div class="news-list__latest" appScrollAnimate="fade-up">
+      <a
+        href="#"
+        class="news-list__row"
+        *ngFor="let item of latestNews"
+      >
+        <span class="news-list__row-date">{{ item.date }}</span>
+        <p class="news-list__row-title">{{ item.title }}</p>
+        <span class="news-list__row-category">{{ item.category }}</span>
+      </a>
+    </div>
+
+    <!-- View All -->
+    <div class="news-list__action" appScrollAnimate="fade-up">
+      <a routerLink="/news" class="btn-arrow">
+        <span>一覧を見る</span>
+        <span class="arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

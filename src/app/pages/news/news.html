@@ -1,0 +1,88 @@
+<!-- Hero -->
+<section class="news-hero">
+  <div class="news-hero__bg">
+    <div class="news-hero__pattern"></div>
+  </div>
+  <div class="news-hero__content">
+    <span class="news-hero__label">News</span>
+    <h1 class="news-hero__title">ニュース</h1>
+    <p class="news-hero__desc">Orbeeの最新情報をお届けします。</p>
+  </div>
+</section>
+
+<!-- Pickup Section -->
+<section class="news-pickup">
+  <div class="news-pickup__inner">
+    <h2 class="news-pickup__heading" appScrollAnimate="fade-up">
+      <span class="news-pickup__heading-en">Pickup</span>
+      注目のニュース
+    </h2>
+    <div class="news-pickup__grid">
+      <a
+        [routerLink]="['/news', article.id]"
+        class="news-pickup__card"
+        *ngFor="let article of pickupArticles; let i = index"
+        appScrollAnimate="fade-up"
+        [animateDelay]="i * 120"
+      >
+        <div class="news-pickup__card-img">
+          <img [src]="article.image" [alt]="article.title" loading="lazy" />
+        </div>
+        <div class="news-pickup__card-body">
+          <div class="news-pickup__card-meta">
+            <span class="news-pickup__card-date">{{ article.date }}</span>
+            <span class="news-pickup__card-cat">{{ getCategoryLabel(article.category) }}</span>
+          </div>
+          <h3 class="news-pickup__card-title">{{ article.title }}</h3>
+          <p class="news-pickup__card-excerpt">{{ article.excerpt }}</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- All News -->
+<section class="news-all">
+  <div class="news-all__inner">
+    <!-- Category filter -->
+    <div class="news-all__filter" appScrollAnimate="fade-up">
+      <button
+        *ngFor="let cat of categories"
+        class="news-all__filter-btn"
+        [class.active]="activeCategory() === cat.id"
+        (click)="setCategory(cat.id)"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- Article list -->
+    <div class="news-all__list">
+      <a
+        [routerLink]="['/news', article.id]"
+        class="news-all__item"
+        *ngFor="let article of filteredArticles; let i = index"
+        appScrollAnimate="fade-up"
+        [animateDelay]="i * 60"
+      >
+        <div class="news-all__item-img" *ngIf="article.image">
+          <img [src]="article.image" [alt]="article.title" loading="lazy" />
+        </div>
+        <div class="news-all__item-body">
+          <div class="news-all__item-meta">
+            <span class="news-all__item-date">{{ article.date }}</span>
+            <span class="news-all__item-cat">{{ getCategoryLabel(article.category) }}</span>
+            <span class="news-all__item-pickup" *ngIf="article.isPickup">PICKUP</span>
+          </div>
+          <h3 class="news-all__item-title">{{ article.title }}</h3>
+          <p class="news-all__item-excerpt">{{ article.excerpt }}</p>
+        </div>
+        <div class="news-all__item-arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

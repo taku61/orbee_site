@@ -1,0 +1,123 @@
+<!-- Page Header -->
+<section class="contact-header">
+  <div class="contact-header__inner">
+    <span class="contact-header__label">Contact</span>
+    <h1 class="contact-header__title">お問い合わせ</h1>
+  </div>
+</section>
+
+<!-- Form Section -->
+<section class="contact-form-section">
+  <div class="contact-form-section__inner">
+    <p class="contact-form-section__lead" appScrollAnimate="fade-up">
+      サービスに関するご質問・ご相談など、<br class="pc-only">
+      お気軽にお問い合わせください。
+    </p>
+
+    <form
+      class="contact-form"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      appScrollAnimate="fade-up"
+      [animateDelay]="200"
+    >
+      <!-- お名前 -->
+      <div class="contact-form__group">
+        <label class="contact-form__label" for="name">
+          お名前<span class="contact-form__required">*</span>
+        </label>
+        <input
+          class="contact-form__input"
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="山田 太郎"
+          [class.is-error]="form.get('name')?.touched && form.get('name')?.invalid"
+        />
+        <span
+          class="contact-form__error"
+          *ngIf="form.get('name')?.touched && form.get('name')?.hasError('required')"
+        >
+          お名前を入力してください
+        </span>
+      </div>
+
+      <!-- メールアドレス -->
+      <div class="contact-form__group">
+        <label class="contact-form__label" for="email">
+          メールアドレス<span class="contact-form__required">*</span>
+        </label>
+        <input
+          class="contact-form__input"
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="example@company.com"
+          [class.is-error]="form.get('email')?.touched && form.get('email')?.invalid"
+        />
+        <span
+          class="contact-form__error"
+          *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')"
+        >
+          メールアドレスを入力してください
+        </span>
+        <span
+          class="contact-form__error"
+          *ngIf="form.get('email')?.touched && form.get('email')?.hasError('email') && !form.get('email')?.hasError('required')"
+        >
+          正しいメールアドレスを入力してください
+        </span>
+      </div>
+
+      <!-- 会社名 -->
+      <div class="contact-form__group">
+        <label class="contact-form__label" for="company">
+          会社名<span class="contact-form__optional">（任意）</span>
+        </label>
+        <input
+          class="contact-form__input"
+          id="company"
+          type="text"
+          formControlName="company"
+          placeholder="株式会社〇〇"
+        />
+      </div>
+
+      <!-- お問い合わせ内容 -->
+      <div class="contact-form__group">
+        <label class="contact-form__label" for="message">
+          お問い合わせ内容<span class="contact-form__required">*</span>
+        </label>
+        <textarea
+          class="contact-form__textarea"
+          id="message"
+          formControlName="message"
+          rows="6"
+          placeholder="お問い合わせ内容をご記入ください"
+          [class.is-error]="form.get('message')?.touched && form.get('message')?.invalid"
+        ></textarea>
+        <span
+          class="contact-form__error"
+          *ngIf="form.get('message')?.touched && form.get('message')?.hasError('required')"
+        >
+          お問い合わせ内容を入力してください
+        </span>
+      </div>
+
+      <!-- 送信ボタン -->
+      <div class="contact-form__action">
+        <button class="contact-form__submit" type="submit">
+          送信する
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 送信後メッセージ -->
+      <p class="contact-form__success" *ngIf="submitted">
+        メーラーが起動します。内容をご確認の上、送信してください。
+      </p>
+    </form>
+  </div>
+</section>
